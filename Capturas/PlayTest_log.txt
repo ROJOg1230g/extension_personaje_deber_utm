@@ -1026,3 +1026,249 @@
 17,29s  Animator -> Walk  (velocidad 4,0 m/s)
 18,08s  Captura guardada: Capturas/Juego_095913_835.png
 18,76s  Animator -> Idle  (velocidad 4,0 m/s)
+
+=== Prueba 10:02:00 - CON comprobación de suelo ===
+0,00s  Despega del suelo
+0,00s  Animator -> Idle  (velocidad 4,0 m/s)
+0,28s  Aterriza. Altura máxima del salto: 0,00 m (saltos pulsados en el aire: 0)
+2,82s  Animator -> Walk  (velocidad 4,0 m/s)
+4,09s  Animator -> Run  (velocidad 7,0 m/s)
+7,03s  Despega del suelo
+7,07s  Animator -> Walk  (velocidad 4,0 m/s)
+7,13s  Animator -> Jump  (velocidad 4,0 m/s)
+7,78s  Aterriza. Altura máxima del salto: 1,00 m (saltos pulsados en el aire: 0)
+7,88s  Animator -> Walk  (velocidad 4,0 m/s)
+8,28s  Animator -> Run  (velocidad 7,0 m/s)
+8,49s  Despega del suelo
+8,54s  Animator -> Jump  (velocidad 7,0 m/s)
+9,47s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+9,57s  Animator -> Run  (velocidad 4,0 m/s)
+9,69s  Despega del suelo
+9,73s  Animator -> Walk  (velocidad 4,0 m/s)
+9,79s  Animator -> Jump  (velocidad 4,0 m/s)
+10,67s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+10,77s  Animator -> Walk  (velocidad 4,0 m/s)
+11,16s  Despega del suelo
+11,21s  Animator -> Jump  (velocidad 4,0 m/s)
+12,14s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+12,24s  Animator -> Walk  (velocidad 4,0 m/s)
+12,41s  Animator -> Run  (velocidad 7,0 m/s)
+13,13s  Despega del suelo
+13,18s  Animator -> Jump  (velocidad 7,0 m/s)
+14,11s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+14,21s  Animator -> Walk  (velocidad 4,0 m/s)
+14,65s  Despega del suelo
+14,71s  Animator -> Jump  (velocidad 4,0 m/s)
+15,64s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+15,71s  Despega del suelo
+15,74s  Animator -> Walk  (velocidad 4,0 m/s)
+15,80s  Animator -> Jump  (velocidad 4,0 m/s)
+16,70s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+16,80s  Animator -> Idle  (velocidad 4,0 m/s)
+16,96s  Animator -> Walk  (velocidad 4,0 m/s)
+17,85s  Animator -> Run  (velocidad 7,0 m/s)
+18,70s  Animator -> Walk  (velocidad 4,0 m/s)
+19,09s  Animator -> Idle  (velocidad 4,0 m/s)
+19,96s  Animator -> Walk  (velocidad 4,0 m/s)
+20,35s  Animator -> Idle  (velocidad 4,0 m/s)
+20,51s  Animator -> Walk  (velocidad 4,0 m/s)
+21,26s  Animator -> Idle  (velocidad 4,0 m/s)
+25,87s  Animator -> Walk  (velocidad 4,0 m/s)
+28,04s  Despega del suelo
+28,10s  Animator -> Jump  (velocidad 4,0 m/s)
+29,03s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+29,13s  Animator -> Walk  (velocidad 4,0 m/s)
+31,69s  Animator -> Idle  (velocidad 4,0 m/s)
+32,34s  Animator -> Walk  (velocidad 4,0 m/s)
+32,68s  Animator -> Idle  (velocidad 4,0 m/s)
+36,72s  Animator -> Walk  (velocidad 4,0 m/s)
+41,27s  Animator -> Run  (velocidad 7,0 m/s)
+46,33s  Animator -> Walk  (velocidad 4,0 m/s)
+46,73s  Animator -> Run  (velocidad 7,0 m/s)
+47,10s  Despega del suelo
+47,16s  Animator -> Jump  (velocidad 7,0 m/s)
+48,09s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+48,20s  Animator -> Walk  (velocidad 4,0 m/s)
+48,55s  Despega del suelo
+48,60s  Animator -> Jump  (velocidad 4,0 m/s)
+49,54s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+49,64s  Animator -> Walk  (velocidad 4,0 m/s)
+50,13s  Animator -> Idle  (velocidad 4,0 m/s)
+50,29s  Animator -> Walk  (velocidad 4,0 m/s)
+50,74s  Animator -> Run  (velocidad 7,0 m/s)
+50,86s  Despega del suelo
+50,91s  Animator -> Jump  (velocidad 7,0 m/s)
+51,84s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+51,95s  Animator -> Walk  (velocidad 7,0 m/s)
+52,11s  Animator -> Run  (velocidad 7,0 m/s)
+52,31s  Despega del suelo
+52,36s  Animator -> Jump  (velocidad 7,0 m/s)
+53,29s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+53,39s  Animator -> Run  (velocidad 7,0 m/s)
+53,48s  Despega del suelo
+53,53s  Animator -> Jump  (velocidad 7,0 m/s)
+54,46s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+54,56s  Animator -> Run  (velocidad 7,0 m/s)
+54,71s  Despega del suelo
+54,76s  Animator -> Jump  (velocidad 7,0 m/s)
+55,69s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+55,70s  Despega del suelo
+55,80s  Animator -> Run  (velocidad 7,0 m/s)
+55,86s  Animator -> Jump  (velocidad 7,0 m/s)
+56,68s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+56,78s  Animator -> Walk  (velocidad 4,0 m/s)
+57,53s  Animator -> Idle  (velocidad 4,0 m/s)
+58,28s  Animator -> Walk  (velocidad 4,0 m/s)
+58,46s  Animator -> Idle  (velocidad 4,0 m/s)
+62,67s  Despega del suelo
+62,72s  Animator -> Jump  (velocidad 4,0 m/s)
+63,66s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+63,76s  Animator -> Idle  (velocidad 4,0 m/s)
+63,79s  Despega del suelo
+63,85s  Animator -> Jump  (velocidad 4,0 m/s)
+64,78s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+64,88s  Animator -> Idle  (velocidad 4,0 m/s)
+65,30s  Animator -> Walk  (velocidad 4,0 m/s)
+66,38s  Animator -> Run  (velocidad 7,0 m/s)
+66,83s  Animator -> Walk  (velocidad 4,0 m/s)
+67,61s  Animator -> Run  (velocidad 7,0 m/s)
+69,71s  Animator -> Walk  (velocidad 4,0 m/s)
+70,53s  Animator -> Idle  (velocidad 4,0 m/s)
+70,72s  Animator -> Walk  (velocidad 4,0 m/s)
+70,99s  Animator -> Idle  (velocidad 4,0 m/s)
+71,15s  Animator -> Walk  (velocidad 4,0 m/s)
+71,57s  Animator -> Run  (velocidad 7,0 m/s)
+73,79s  Animator -> Walk  (velocidad 4,0 m/s)
+83,09s  Animator -> Idle  (velocidad 4,0 m/s)
+92,09s  Animator -> Walk  (velocidad 4,0 m/s)
+92,26s  Animator -> Run  (velocidad 7,0 m/s)
+94,41s  Animator -> Walk  (velocidad 4,0 m/s)
+94,65s  Despega del suelo
+94,71s  Animator -> Jump  (velocidad 4,0 m/s)
+95,64s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+95,74s  Animator -> Idle  (velocidad 4,0 m/s)
+95,90s  Animator -> Walk  (velocidad 4,0 m/s)
+97,17s  Animator -> Run  (velocidad 7,0 m/s)
+98,39s  Despega del suelo
+98,44s  Animator -> Jump  (velocidad 7,0 m/s)
+99,37s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+99,47s  Animator -> Walk  (velocidad 4,0 m/s)
+99,89s  Despega del suelo
+99,95s  Animator -> Jump  (velocidad 4,0 m/s)
+100,88s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+100,98s  Animator -> Walk  (velocidad 4,0 m/s)
+101,02s  Despega del suelo
+101,07s  Animator -> Jump  (velocidad 4,0 m/s)
+102,00s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+102,10s  Animator -> Walk  (velocidad 4,0 m/s)
+102,13s  Despega del suelo
+102,18s  Animator -> Jump  (velocidad 4,0 m/s)
+103,11s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+103,21s  Despega del suelo
+103,21s  Animator -> Walk  (velocidad 4,0 m/s)
+103,27s  Animator -> Jump  (velocidad 4,0 m/s)
+104,19s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+104,29s  Animator -> Walk  (velocidad 4,0 m/s)
+104,41s  Despega del suelo
+104,47s  Animator -> Jump  (velocidad 4,0 m/s)
+105,40s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+105,50s  Despega del suelo
+105,50s  Animator -> Walk  (velocidad 4,0 m/s)
+105,56s  Animator -> Jump  (velocidad 4,0 m/s)
+106,48s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+106,58s  Animator -> Walk  (velocidad 4,0 m/s)
+107,12s  Animator -> Idle  (velocidad 4,0 m/s)
+107,70s  Animator -> Walk  (velocidad 4,0 m/s)
+110,44s  Animator -> Run  (velocidad 7,0 m/s)
+114,42s  Despega del suelo
+114,48s  Animator -> Jump  (velocidad 7,0 m/s)
+115,41s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+115,47s  Despega del suelo
+115,51s  Animator -> Walk  (velocidad 4,0 m/s)
+115,57s  Animator -> Jump  (velocidad 4,0 m/s)
+116,46s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+116,56s  Animator -> Walk  (velocidad 4,0 m/s)
+118,13s  Animator -> Run  (velocidad 7,0 m/s)
+118,61s  Despega del suelo
+118,66s  Animator -> Jump  (velocidad 7,0 m/s)
+119,59s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+119,69s  Animator -> Walk  (velocidad 4,0 m/s)
+119,77s  Despega del suelo
+119,82s  Animator -> Jump  (velocidad 4,0 m/s)
+120,76s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+120,86s  Animator -> Walk  (velocidad 4,0 m/s)
+122,87s  Animator -> Idle  (velocidad 4,0 m/s)
+123,06s  Animator -> Walk  (velocidad 4,0 m/s)
+123,73s  Animator -> Idle  (velocidad 4,0 m/s)
+124,55s  Animator -> Walk  (velocidad 4,0 m/s)
+124,74s  Animator -> Run  (velocidad 7,0 m/s)
+126,28s  Animator -> Walk  (velocidad 4,0 m/s)
+127,55s  Animator -> Run  (velocidad 7,0 m/s)
+130,10s  Animator -> Idle  (velocidad 4,0 m/s)
+131,15s  Animator -> Walk  (velocidad 4,0 m/s)
+132,83s  Animator -> Run  (velocidad 7,0 m/s)
+135,63s  Animator -> Walk  (velocidad 4,0 m/s)
+138,30s  Animator -> Run  (velocidad 7,0 m/s)
+139,38s  Despega del suelo
+139,44s  Animator -> Jump  (velocidad 7,0 m/s)
+140,37s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+140,47s  Animator -> Walk  (velocidad 4,0 m/s)
+140,56s  Despega del suelo
+140,62s  Animator -> Jump  (velocidad 4,0 m/s)
+141,55s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+141,65s  Animator -> Walk  (velocidad 4,0 m/s)
+141,73s  Despega del suelo
+141,78s  Animator -> Jump  (velocidad 4,0 m/s)
+142,72s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+142,82s  Animator -> Walk  (velocidad 4,0 m/s)
+142,87s  Despega del suelo
+142,93s  Animator -> Jump  (velocidad 4,0 m/s)
+143,86s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+143,90s  Despega del suelo
+143,96s  Animator -> Walk  (velocidad 4,0 m/s)
+144,02s  Animator -> Jump  (velocidad 4,0 m/s)
+144,89s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+144,99s  Animator -> Walk  (velocidad 4,0 m/s)
+145,25s  Animator -> Idle  (velocidad 4,0 m/s)
+145,41s  Animator -> Walk  (velocidad 4,0 m/s)
+145,67s  Despega del suelo
+145,72s  Animator -> Jump  (velocidad 4,0 m/s)
+146,65s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+146,75s  Animator -> Run  (velocidad 7,0 m/s)
+147,34s  Despega del suelo
+147,39s  Animator -> Jump  (velocidad 7,0 m/s)
+148,32s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+148,43s  Animator -> Walk  (velocidad 4,0 m/s)
+148,73s  Animator -> Idle  (velocidad 4,0 m/s)
+148,77s  Despega del suelo
+148,89s  Animator -> Walk  (velocidad 4,0 m/s)
+148,94s  Animator -> Jump  (velocidad 4,0 m/s)
+149,76s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+149,86s  Animator -> Walk  (velocidad 7,0 m/s)
+150,02s  Animator -> Run  (velocidad 7,0 m/s)
+150,99s  Despega del suelo
+151,04s  Animator -> Jump  (velocidad 7,0 m/s)
+151,98s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+152,05s  Despega del suelo
+152,08s  Animator -> Walk  (velocidad 4,0 m/s)
+152,14s  Animator -> Jump  (velocidad 4,0 m/s)
+153,04s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+153,04s  Despega del suelo
+153,14s  Animator -> Walk  (velocidad 4,0 m/s)
+153,19s  Animator -> Jump  (velocidad 4,0 m/s)
+154,03s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+154,09s  Despega del suelo
+154,13s  Animator -> Walk  (velocidad 4,0 m/s)
+154,19s  Animator -> Jump  (velocidad 4,0 m/s)
+155,08s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+155,18s  Animator -> Idle  (velocidad 4,0 m/s)
+155,53s  Despega del suelo
+155,58s  Animator -> Jump  (velocidad 4,0 m/s)
+156,51s  Aterriza. Altura máxima del salto: 1,19 m (saltos pulsados en el aire: 0)
+156,62s  Animator -> Walk  (velocidad 4,0 m/s)
+157,26s  Animator -> Idle  (velocidad 4,0 m/s)
+
+=== Prueba 10:07:12 - CON comprobación de suelo ===
+0,00s  Despega del suelo
+0,00s  Animator -> Idle  (velocidad 4,0 m/s)
+0,27s  Aterriza. Altura máxima del salto: 0,00 m (saltos pulsados en el aire: 0)
