@@ -19,7 +19,7 @@ using UnityEngine.InputSystem;
 public static class TetoSetup
 {
     const string Root = "Assets/Character/Teto";
-    const string ModelPath = Root + "/Teto.fbx";
+    const string ModelPath = Root + "/Teto_Clean.fbx";   // limpiado en Blender (1 malla, materiales unidos)
     const string AnimDir = Root + "/Animations";
     const string TexDir = Root + "/Textures";
     const string MatDir = Root + "/Materials";
@@ -143,67 +143,55 @@ public static class TetoSetup
     static readonly int[] BodyOrder = { 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,37,38,39,40,41 };
     static readonly int[] FaceOrder = { 31,32,33,34,35,36 };
 
+    // Teto_Clean.fbx viene de Blender con materiales nombrados:
+    //   "Tex_<Nombre>"  -> usa la textura <Nombre>_N.png de la carpeta Textures
+    //   "Col_RRGGBB"    -> color sólido (sRGB)
     static void ConfigureMaterials()
     {
         if (!AssetDatabase.IsValidFolder(MatDir)) AssetDatabase.CreateFolder(Root, "Materials");
         var mi = (ModelImporter)AssetImporter.GetAtPath(ModelPath);
-        // Quita remapeos anteriores para leer los nombres originales del FBX.
         foreach (var id in mi.GetExternalObjectMap().Keys.ToList())
             if (id.type == typeof(Material)) mi.RemoveRemap(id);
         mi.SaveAndReimport();
         var model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
 
-        // El FBX separa cada parte en un objeto "Object_N". Ordenados por N siguen el
-        // orden de las primitivas del glTF original: primero la malla Body y luego Face.
-        var order = BodyOrder.Concat(FaceOrder).ToArray();
-        var rends = model.GetComponentsInChildren<Renderer>(true)
-            .OrderBy(r => { int.TryParse(new string(r.name.Where(char.IsDigit).ToArray()), out int k); return k; })
-            .ToList();
-        L($"Partes del modelo: {rends.Count} (esperadas {order.Length})");
-        var map = new Dictionary<string, int>();
-        for (int i = 0; i < rends.Count; i++)
-        {
-            var m = rends[i].sharedMaterial;
-            if (m == null) continue;
-            string n = m.name.Replace(" (Instance)", "");
-            int idx = (rends.Count == order.Length) ? order[i] : GltfIndex(n);
-            if (!map.ContainsKey(n)) map[n] = idx;
-            L($"  {rends[i].name} ({n}) -> glTF {idx}");
-        }
+        var names = new List<string>();
+        foreach (var r in model.GetComponentsInChildren<Renderer>(true))
+            foreach (var m in r.sharedMaterials) if (m != null && !names.Contains(m.name)) names.Add(m.name);
+        L($"Mallas: {model.GetComponentsInChildren<Renderer>(true).Length}, materiales: {names.Count}");
 
+        var texFiles = Directory.GetFiles(TexDir, "*.png").Select(Path.GetFileNameWithoutExtension).ToList();
         // El modelo original usa materiales "unlit" (KHR_materials_unlit) y de doble cara.
         var shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Texture");
-        foreach (var kv in map)
+        foreach (var n in names)
         {
-            string n = kv.Key; int idx = kv.Value;
-            MatInfo info = (idx >= 0 && idx < Mats.Length) ? Mats[idx] : new MatInfo(null, 1, 1, 1);
             string path = $"{MatDir}/Teto_{n}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (mat == null) { mat = new Material(shader); AssetDatabase.CreateAsset(mat, path); }
             mat.shader = shader;
-            Color c = info.col.gamma; // el glTF guarda el color en espacio lineal
+            Color c = Color.white; Texture2D tex = null;
+            if (n.StartsWith("Tex_"))
+            {
+                string baseName = n.Substring(4);
+                string file = texFiles.FirstOrDefault(f => f.StartsWith(baseName + "_"));
+                if (file != null) tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{TexDir}/{file}.png");
+            }
+            else if (n.StartsWith("Col_") && n.Length >= 10)
+            {
+                ColorUtility.TryParseHtmlString("#" + n.Substring(4, 6), out c);
+            }
             if (mat.HasProperty("_BaseColor")) mat.SetColor("_BaseColor", c);
             if (mat.HasProperty("_Color")) mat.SetColor("_Color", c);
-            Texture2D tex = info.tex != null ? AssetDatabase.LoadAssetAtPath<Texture2D>($"{TexDir}/{info.tex}.png") : null;
             if (mat.HasProperty("_BaseMap")) mat.SetTexture("_BaseMap", tex);
             if (mat.HasProperty("_MainTex")) mat.SetTexture("_MainTex", tex);
             if (mat.HasProperty("_Cull")) mat.SetFloat("_Cull", 0f);   // doble cara
             mat.doubleSidedGI = true;
             EditorUtility.SetDirty(mat);
             mi.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), n), mat);
-            L($" Material {n} -> glTF {idx} tex={info.tex ?? "(color)"}");
+            L($"  {n} -> {(tex ? tex.name : "#" + ColorUtility.ToHtmlStringRGB(c))}");
         }
         AssetDatabase.SaveAssets();
         mi.SaveAndReimport();
-        foreach (var r in AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath).GetComponentsInChildren<Renderer>(true))
-        {
-            var ms = r.sharedMaterials;
-            for (int i = 0; i < ms.Length; i++)
-            {
-                var t = ms[i] != null && ms[i].HasProperty("_BaseMap") ? ms[i].GetTexture("_BaseMap") : null;
-                L($"  {r.name}[{i}] = {(ms[i] ? ms[i].name : "null")} tex={(t ? t.name : "-")}");
-            }
-        }
     }
 
     // ---------------- 3. Animaciones ----------------
@@ -216,8 +204,10 @@ public static class TetoSetup
             string path = $"{AnimDir}/{a.file}";
             var ai = (ModelImporter)AssetImporter.GetAtPath(path);
             ai.animationType = ModelImporterAnimationType.Human;
-            ai.avatarSetup = ModelImporterAvatarSetup.CopyFromOther;
-            ai.sourceAvatar = avatar;
+            // Cada clip crea su propio avatar Humanoid; Unity retargetea a Teto.
+            // (Teto_Clean.fbx tiene un nodo "Armature" extra, así que Copy From Other no sirve.)
+            ai.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            ai.sourceAvatar = null;
             ai.importAnimation = true;
             ai.materialImportMode = ModelImporterMaterialImportMode.None;
             ai.SaveAndReimport();
@@ -329,6 +319,12 @@ public static class TetoSetup
 
         // Desactiva el modelo de clase y coloca a Teto.
         Transform teto = player.transform.Find("Teto");
+        var tetoModel = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
+        if (teto != null && PrefabUtility.GetCorrespondingObjectFromOriginalSource(teto.gameObject) != tetoModel)
+        {
+            Object.DestroyImmediate(teto.gameObject);   // quita la Teto antigua (42 mallas)
+            teto = null;
+        }
         foreach (Transform child in player.transform.Cast<Transform>().ToList())
             if (child != teto && child.GetComponentInChildren<Animator>(true) != null)
                 child.gameObject.SetActive(false);

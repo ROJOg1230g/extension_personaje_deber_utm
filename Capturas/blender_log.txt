@@ -1,0 +1,9 @@
+Importados: 52 objetos
+Borrado: Camera (CAMERA)
+Borrado: Light (LIGHT)
+Armature: Armature  mallas: 42
+Teto_Body: 53175 vertices, 27 materiales: ['Col_191920', 'Col_34313B', 'Tex_Skirt_Rose', 'Tex_Coat_Color', 'Tex_Hair_Color', 'Tex_Face', 'Col_292832', 'Col_E05A82', 'Col_F4648E', 'Tex_Hands_Rose', 'Tex_Headphones', 'Col_17171F', 'Col_AF3655', 'Col_292B35', 'Tex_TwinDrill', 'Tex_Iris', 'Col_C04568', 'Col_B43961', 'Tex_SafetyShorts', 'Tex_Arm_0401', 'Col_FFF9F5', 'Col_FCE6DF', 'Col_383B44', 'Col_F5EEEC', 'Col_23252D', 'Col_40424C', 'Tex_Jaw']
+Modificadores: [('ARMATURE', 'Armature')]
+Grupos de vertices: 28
+Exportado: D:\github\extension_personaje_deber_utm\Assets\Character\Teto\Teto_Clean.fbx (6420 KB)
+LISTO

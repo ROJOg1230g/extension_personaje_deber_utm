@@ -1,135 +1,37 @@
- Avatar de Teto: TetoAvatar valid=True human=True
-Partes del modelo: 42 (esperadas 42)
-  Object_151 (material) -> glTF 0
-  Object_152 (material_1) -> glTF 1
-  Object_153 (material_2) -> glTF 2
-  Object_154 (material_3) -> glTF 3
-  Object_155 (material_4) -> glTF 4
-  Object_156 (material_5) -> glTF 5
-  Object_157 (material_6) -> glTF 6
-  Object_158 (material_7) -> glTF 7
-  Object_159 (material_8) -> glTF 8
-  Object_160 (material_9) -> glTF 9
-  Object_161 (material_10) -> glTF 10
-  Object_162 (material_11) -> glTF 11
-  Object_163 (material_12) -> glTF 12
-  Object_164 (material_13) -> glTF 13
-  Object_165 (material_14) -> glTF 14
-  Object_166 (material_15) -> glTF 15
-  Object_167 (material_16) -> glTF 16
-  Object_168 (material_17) -> glTF 17
-  Object_169 (material_18) -> glTF 18
-  Object_170 (material_19) -> glTF 19
-  Object_171 (material_20) -> glTF 20
-  Object_172 (material_21) -> glTF 21
-  Object_173 (material_22) -> glTF 22
-  Object_174 (0401) -> glTF 23
-  Object_175 (material_24) -> glTF 24
-  Object_176 (material_25) -> glTF 25
-  Object_177 (material_26) -> glTF 26
-  Object_178 (material_27) -> glTF 27
-  Object_179 (material_28) -> glTF 28
-  Object_180 (material_29) -> glTF 29
-  Object_181 (material_30) -> glTF 30
-  Object_182 (material_31) -> glTF 37
-  Object_183 (material_32) -> glTF 38
-  Object_184 (material_33) -> glTF 39
-  Object_185 (material_34) -> glTF 40
-  Object_186 (material_35) -> glTF 41
-  Object_189 (face) -> glTF 31
-  Object_190 (material_37) -> glTF 32
-  Object_191 (material_38) -> glTF 33
-  Object_192 (material_39) -> glTF 34
-  Object_193 (material_40) -> glTF 35
-  Object_194 (material_41) -> glTF 36
- Material material -> glTF 0 tex=(color)
- Material material_1 -> glTF 1 tex=(color)
- Material material_2 -> glTF 2 tex=(color)
- Material material_3 -> glTF 3 tex=(color)
- Material material_4 -> glTF 4 tex=(color)
- Material material_5 -> glTF 5 tex=(color)
- Material material_6 -> glTF 6 tex=TwinDrill_0
- Material material_7 -> glTF 7 tex=(color)
- Material material_8 -> glTF 8 tex=(color)
- Material material_9 -> glTF 9 tex=(color)
- Material material_10 -> glTF 10 tex=Skirt_Rose_1
- Material material_11 -> glTF 11 tex=Skirt_Rose_1
- Material material_12 -> glTF 12 tex=Skirt_Rose_1
- Material material_13 -> glTF 13 tex=Skirt_Rose_1
- Material material_14 -> glTF 14 tex=(color)
- Material material_15 -> glTF 15 tex=Coat_Color_2
- Material material_16 -> glTF 16 tex=Coat_Color_2
- Material material_17 -> glTF 17 tex=(color)
- Material material_18 -> glTF 18 tex=Coat_Color_2
- Material material_19 -> glTF 19 tex=Coat_Color_2
- Material material_20 -> glTF 20 tex=Coat_Color_2
- Material material_21 -> glTF 21 tex=Coat_Color_2
- Material material_22 -> glTF 22 tex=Coat_Color_2
- Material 0401 -> glTF 23 tex=Arm_0401_3
- Material material_24 -> glTF 24 tex=(color)
- Material material_25 -> glTF 25 tex=(color)
- Material material_26 -> glTF 26 tex=(color)
- Material material_27 -> glTF 27 tex=(color)
- Material material_28 -> glTF 28 tex=(color)
- Material material_29 -> glTF 29 tex=(color)
- Material material_30 -> glTF 30 tex=SafetyShorts_4
- Material material_31 -> glTF 37 tex=Hair_Color_8
- Material material_32 -> glTF 38 tex=Hair_Color_8
- Material material_33 -> glTF 39 tex=Hair_Color_8
- Material material_34 -> glTF 40 tex=Hands_Rose_9
- Material material_35 -> glTF 41 tex=Headphones_10
- Material face -> glTF 31 tex=Face_5
- Material material_37 -> glTF 32 tex=Iris_6
- Material material_38 -> glTF 33 tex=(color)
- Material material_39 -> glTF 34 tex=(color)
- Material material_40 -> glTF 35 tex=Jaw_7
- Material material_41 -> glTF 36 tex=Face_5
-  Object_151[0] = Teto_material tex=-
-  Object_152[0] = Teto_material_1 tex=-
-  Object_153[0] = Teto_material_2 tex=-
-  Object_154[0] = Teto_material_3 tex=-
-  Object_155[0] = Teto_material_4 tex=-
-  Object_156[0] = Teto_material_5 tex=-
-  Object_157[0] = Teto_material_6 tex=TwinDrill_0
-  Object_158[0] = Teto_material_7 tex=-
-  Object_159[0] = Teto_material_8 tex=-
-  Object_160[0] = Teto_material_9 tex=-
-  Object_161[0] = Teto_material_10 tex=Skirt_Rose_1
-  Object_162[0] = Teto_material_11 tex=Skirt_Rose_1
-  Object_163[0] = Teto_material_12 tex=Skirt_Rose_1
-  Object_164[0] = Teto_material_13 tex=Skirt_Rose_1
-  Object_165[0] = Teto_material_14 tex=-
-  Object_166[0] = Teto_material_15 tex=Coat_Color_2
-  Object_167[0] = Teto_material_16 tex=Coat_Color_2
-  Object_168[0] = Teto_material_17 tex=-
-  Object_169[0] = Teto_material_18 tex=Coat_Color_2
-  Object_170[0] = Teto_material_19 tex=Coat_Color_2
-  Object_171[0] = Teto_material_20 tex=Coat_Color_2
-  Object_172[0] = Teto_material_21 tex=Coat_Color_2
-  Object_173[0] = Teto_material_22 tex=Coat_Color_2
-  Object_174[0] = Teto_0401 tex=Arm_0401_3
-  Object_175[0] = Teto_material_24 tex=-
-  Object_176[0] = Teto_material_25 tex=-
-  Object_177[0] = Teto_material_26 tex=-
-  Object_178[0] = Teto_material_27 tex=-
-  Object_179[0] = Teto_material_28 tex=-
-  Object_180[0] = Teto_material_29 tex=-
-  Object_181[0] = Teto_material_30 tex=SafetyShorts_4
-  Object_182[0] = Teto_material_31 tex=Hair_Color_8
-  Object_183[0] = Teto_material_32 tex=Hair_Color_8
-  Object_184[0] = Teto_material_33 tex=Hair_Color_8
-  Object_185[0] = Teto_material_34 tex=Hands_Rose_9
-  Object_186[0] = Teto_material_35 tex=Headphones_10
-  Object_189[0] = Teto_face tex=Face_5
-  Object_190[0] = Teto_material_37 tex=Iris_6
-  Object_191[0] = Teto_material_38 tex=-
-  Object_192[0] = Teto_material_39 tex=-
-  Object_193[0] = Teto_material_40 tex=Jaw_7
-  Object_194[0] = Teto_material_41 tex=Face_5
+ Avatar de Teto: Teto_CleanAvatar valid=True human=True
+Mallas: 1, materiales: 27
+  Col_191920 -> #191920
+  Col_34313B -> #34313B
+  Tex_Skirt_Rose -> Skirt_Rose_1
+  Tex_Coat_Color -> Coat_Color_2
+  Tex_Hair_Color -> Hair_Color_8
+  Tex_Face -> Face_5
+  Col_292832 -> #292832
+  Col_E05A82 -> #E05A82
+  Col_F4648E -> #F4648E
+  Tex_Hands_Rose -> Hands_Rose_9
+  Tex_Headphones -> Headphones_10
+  Col_17171F -> #17171F
+  Col_AF3655 -> #AF3655
+  Col_292B35 -> #292B35
+  Tex_TwinDrill -> TwinDrill_0
+  Tex_Iris -> Iris_6
+  Col_C04568 -> #C04568
+  Col_B43961 -> #B43961
+  Tex_SafetyShorts -> SafetyShorts_4
+  Tex_Arm_0401 -> Arm_0401_3
+  Col_FFF9F5 -> #FFF9F5
+  Col_FCE6DF -> #FCE6DF
+  Col_383B44 -> #383B44
+  Col_F5EEEC -> #F5EEEC
+  Col_23252D -> #23252D
+  Col_40424C -> #40424C
+  Tex_Jaw -> Jaw_7
  Clip Idle: 8,33 s
  Clip Walking: 0,97 s
  Clip Running: 0,53 s
  Clip Jump: 2,60 s
- Altura de Teto: 1,34 m (escala 1)
+ Altura de Teto: 1,32 m (escala 1)
  Jump=True Sprint=True
  Listo: modelo, materiales, animaciones, Animator y escena configurados.
+Cámara ajustada: CameraTarget y=1,13 m
