@@ -20,6 +20,9 @@ public static class TetoSetup
 {
     const string Root = "Assets/Character/Teto";
     const string ModelPath = Root + "/Teto_Clean.fbx";   // limpiado en Blender (1 malla, materiales unidos)
+    // FBX original de Mixamo: tiene la pose de reposo correcta y la misma jerarquía de huesos
+    // que los FBX de animación, así que sirve de avatar de origen para los clips.
+    const string SourceRigPath = Root + "/Teto.fbx";
     const string AnimDir = Root + "/Animations";
     const string TexDir = Root + "/Textures";
     const string MatDir = Root + "/Materials";
@@ -124,8 +127,30 @@ public static class TetoSetup
         L($" Avatar de Teto: {(avatar != null ? avatar.name : "null")} valid={avatar != null && avatar.isValid} human={avatar != null && avatar.isHuman}");
     }
 
+    // El CharacterController flota "skinWidth" sobre el suelo (medido: 8 cm).
+    // Bajamos el modelo esa distancia, dejando 1,5 cm de margen para que en el punto
+    // más bajo de la caminata la bota toque el suelo sin atravesarlo.
+    const float WalkMargin = 0.015f;
+    static Vector3 ModelOffset(CharacterController cc) => new Vector3(0f, -cc.skinWidth + WalkMargin, 0f);
+
     static Avatar GetAvatar() =>
         AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<Avatar>().FirstOrDefault();
+
+    // Avatar Humanoid del Teto.fbx original de Mixamo (solo se usa como referencia de los clips).
+    static Avatar GetSourceAvatar()
+    {
+        var mi = (ModelImporter)AssetImporter.GetAtPath(SourceRigPath);
+        if (mi.animationType != ModelImporterAnimationType.Human || mi.avatarSetup != ModelImporterAvatarSetup.CreateFromThisModel
+            || mi.importCameras || mi.importLights || mi.importAnimation)
+        {
+            mi.animationType = ModelImporterAnimationType.Human;
+            mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            mi.importAnimation = false; mi.importCameras = false; mi.importLights = false;
+            mi.materialImportMode = ModelImporterMaterialImportMode.None;
+            mi.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAllAssetsAtPath(SourceRigPath).OfType<Avatar>().FirstOrDefault();
+    }
 
     // ---------------- 2. Materiales ----------------
     static int GltfIndex(string fbxName)
@@ -197,17 +222,20 @@ public static class TetoSetup
     // ---------------- 3. Animaciones ----------------
     static Dictionary<string, AnimationClip> ConfigureAnimations()
     {
-        var avatar = GetAvatar();
+        var sourceAvatar = GetSourceAvatar();
+        L($" Avatar de origen para los clips: {(sourceAvatar != null && sourceAvatar.isHuman ? sourceAvatar.name : "NO VÁLIDO")}");
         var result = new Dictionary<string, AnimationClip>();
         foreach (var a in Anims)
         {
             string path = $"{AnimDir}/{a.file}";
             var ai = (ModelImporter)AssetImporter.GetAtPath(path);
             ai.animationType = ModelImporterAnimationType.Human;
-            // Cada clip crea su propio avatar Humanoid; Unity retargetea a Teto.
-            // (Teto_Clean.fbx tiene un nodo "Armature" extra, así que Copy From Other no sirve.)
-            ai.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-            ai.sourceAvatar = null;
+            // Los FBX de animación de Mixamo solo traen el esqueleto, sin pose de reposo:
+            // si cada uno crea su avatar, Unity toma el primer fotograma como pose de referencia
+            // y la caminata sale con las piernas juntas, cruzadas y hundidas en el suelo.
+            // Por eso copian el avatar del Teto.fbx original (pose correcta, mismos huesos).
+            ai.avatarSetup = ModelImporterAvatarSetup.CopyFromOther;
+            ai.sourceAvatar = sourceAvatar;
             ai.importAnimation = true;
             ai.materialImportMode = ModelImporterMaterialImportMode.None;
             ai.SaveAndReimport();
@@ -225,7 +253,8 @@ public static class TetoSetup
                 // En el salto la altura la pone la física (CharacterController),
                 // por eso la Y de la animación NO se hornea en la pose.
                 c.lockRootHeightY = a.loop;
-                c.keepOriginalPositionY = a.loop;
+                c.keepOriginalPositionY = a.loop;   // Based Upon: Original (medido: hunde menos los pies que "Feet")
+                c.heightFromFeet = false;
             }
             ai.clipAnimations = clipsDef;
             ai.SaveAndReimport();
@@ -287,6 +316,8 @@ public static class TetoSetup
         idle.motion = clips["Idle"]; walk.motion = clips["Walking"];
         run.motion = clips["Running"]; jump.motion = clips["Jump"];
         sm.defaultState = idle;
+        // Foot IK: los pies de Teto llegan a la posición exacta de la animación original
+        foreach (var st in new[] { idle, walk, run }) st.iKOnFeet = true;
 
         var If = AnimatorConditionMode.If; var IfNot = AnimatorConditionMode.IfNot;
         Link(idle, walk, 0.15f, (If, "isWalking"), (IfNot, "isRunning"));
@@ -357,12 +388,12 @@ public static class TetoSetup
             b = rends[0].bounds; foreach (var r in rends) b.Encapsulate(r.bounds);
             h = b.size.y;
         }
-        teto.localPosition = Vector3.zero;   // los pies del rig de Mixamo están en la raíz del modelo
         var cc = player.GetComponent<CharacterController>();
         cc.height = h;
         cc.center = new Vector3(0f, h * 0.5f, 0f);
         cc.radius = 0.3f;
-        L($" Altura de Teto: {h:0.00} m (escala {teto.localScale.x:0.###})");
+        teto.localPosition = ModelOffset(cc);   // pies de Teto apoyados en el suelo real
+        L($" Altura de Teto: {h:0.00} m (escala {teto.localScale.x:0.###}), modelo en y={teto.localPosition.y:+0.000;-0.000}");
 
         // Referencias de PlayerMovement y PlayerInputReader.
         var so = new SerializedObject(pm);
@@ -383,6 +414,111 @@ public static class TetoSetup
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         Selection.activeGameObject = player;
+    }
+
+
+    // ---------------- Diagnóstico de animaciones ----------------
+    // Posa una copia de Teto en varios instantes de Walk/Run (modo edición),
+    // mide cuánto baja la malla respecto a la raíz (el suelo del CharacterController)
+    // y guarda fotos de frente y de lado en Capturas/Anim_*.png.
+    [MenuItem("Tarea/Diagnóstico de animaciones")]
+    public static void DiagnoseAnimations()
+    {
+        LogSb.Clear();
+        var ctrl = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
+        var go = (GameObject)Object.Instantiate(prefab, new Vector3(500f, 0f, 500f), Quaternion.identity);
+        go.hideFlags = HideFlags.DontSave;
+        var anim = go.GetComponent<Animator>(); if (anim == null) anim = go.AddComponent<Animator>();
+        anim.runtimeAnimatorController = ctrl; anim.avatar = GetAvatar(); anim.applyRootMotion = false;
+        anim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        var smr = go.GetComponentInChildren<SkinnedMeshRenderer>();
+        var camGo = new GameObject("TmpDiagCam"); camGo.hideFlags = HideFlags.DontSave;
+        var cam = camGo.AddComponent<Camera>();
+        cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(0.82f, 0.85f, 0.9f);
+        cam.orthographic = true; cam.orthographicSize = 0.85f;
+        // suelo de referencia
+        var floor = GameObject.CreatePrimitive(PrimitiveType.Cube); floor.hideFlags = HideFlags.DontSave;
+        floor.transform.position = new Vector3(500f, -0.01f, 500f); floor.transform.localScale = new Vector3(3f, 0.02f, 3f);
+        var baked = new Mesh();
+        string[] states = { "Idle", "Walk", "Run" };
+        var times = Enumerable.Range(0, 16).Select(i => i / 16f).ToArray();
+        foreach (var st in states)
+        {
+            float worst = 0f, maxSep = 0f;
+            foreach (var t in times)
+            {
+                anim.Rebind();
+                anim.Play(st, 0, t);
+                anim.Update(0f);
+                smr.BakeMesh(baked, true);
+                var m = smr.transform.localToWorldMatrix; float minY = float.MaxValue;
+                foreach (var v in baked.vertices) minY = Mathf.Min(minY, m.MultiplyPoint3x4(v).y);
+                float lf = anim.GetBoneTransform(HumanBodyBones.LeftFoot).position.y;
+                float rf = anim.GetBoneTransform(HumanBodyBones.RightFoot).position.y;
+                float hip = anim.GetBoneTransform(HumanBodyBones.Hips).position.y;
+                float sep = Mathf.Abs(anim.GetBoneTransform(HumanBodyBones.LeftFoot).position.z - anim.GetBoneTransform(HumanBodyBones.RightFoot).position.z);
+                maxSep = Mathf.Max(maxSep, sep);
+                worst = Mathf.Min(worst, minY);
+                L($"{st} t={t:0.000}  malla min y={minY:+0.000;-0.000}  pieL={lf:0.000} pieR={rf:0.000} cadera={hip:0.000}");
+                string id = $"{st}_{Mathf.RoundToInt(t * 1000):000}";
+                if (Mathf.RoundToInt(t * 16) % 4 != 0) continue;   // fotos solo cada 1/4 de ciclo
+                cam.transform.position = new Vector3(500f, 0.7f, 500f + 5f); cam.transform.LookAt(new Vector3(500f, 0.7f, 500f));
+                Shoot(cam, $"Capturas/Anim_{id}_frente.png", 450, 600);
+                cam.transform.position = new Vector3(500f + 5f, 0.7f, 500f); cam.transform.LookAt(new Vector3(500f, 0.7f, 500f));
+                Shoot(cam, $"Capturas/Anim_{id}_lado.png", 450, 600);
+            }
+            L($"== {st}: punto más bajo de la malla = {worst:+0.000;-0.000} m (negativo = atraviesa el suelo), zancada máx = {maxSep:0.000} m");
+        }
+        Object.DestroyImmediate(baked); Object.DestroyImmediate(floor); Object.DestroyImmediate(camGo); Object.DestroyImmediate(go);
+    }
+
+
+    // ---------------- Medición en Play ----------------
+    // Durante 8 s mide la distancia entre el punto más bajo de la malla de Teto
+    // y el suelo real (raycast), separada por estado del Animator.
+    static double measureEnd;
+    static readonly Dictionary<string, Vector2> measure = new Dictionary<string, Vector2>();
+    static Mesh measureMesh;
+
+    [MenuItem("Tarea/Medir pies en Play (8 s)")]
+    public static void MeasureFeetPlay()
+    {
+        if (!Application.isPlaying) { Debug.LogWarning("Entra en Play primero"); return; }
+        LogSb.Clear(); measure.Clear();
+        measureMesh = new Mesh();
+        measureEnd = EditorApplication.timeSinceStartup + 8.0;
+        EditorApplication.update -= MeasureTick;
+        EditorApplication.update += MeasureTick;
+        L("Midiendo pies 8 s...");
+    }
+
+    static void MeasureTick()
+    {
+        if (!Application.isPlaying) { EditorApplication.update -= MeasureTick; return; }
+        var pm = Object.FindAnyObjectByType<PlayerMovement>();
+        var anim = pm.GetComponentInChildren<Animator>();
+        var smr = anim.GetComponentInChildren<SkinnedMeshRenderer>();
+        smr.BakeMesh(measureMesh, true);
+        var m = smr.transform.localToWorldMatrix; float minY = float.MaxValue;
+        foreach (var v in measureMesh.vertices) minY = Mathf.Min(minY, m.MultiplyPoint3x4(v).y);
+        float floorY = float.NaN;
+        foreach (var h in Physics.RaycastAll(pm.transform.position + Vector3.up * 0.5f, Vector3.down, 5f))
+            if (!(h.collider is CharacterController) && (float.IsNaN(floorY) || h.point.y > floorY)) floorY = h.point.y;
+        var info = anim.GetCurrentAnimatorStateInfo(0);
+        string st = info.IsName("Idle") ? "Idle" : info.IsName("Walk") ? "Walk" : info.IsName("Run") ? "Run" : info.IsName("Jump") ? "Jump" : "?";
+        if (!float.IsNaN(floorY) && pm.IsGrounded && !anim.IsInTransition(0))
+        {
+            float d = minY - floorY;
+            measure[st] = measure.TryGetValue(st, out var r) ? new Vector2(Mathf.Min(r.x, d), Mathf.Max(r.y, d)) : new Vector2(d, d);
+        }
+        if (EditorApplication.timeSinceStartup > measureEnd)
+        {
+            EditorApplication.update -= MeasureTick;
+            L($"Raíz de Teto sobre el suelo: {anim.transform.position.y - floorY:+0.000;-0.000} m");
+            foreach (var kv in measure)
+                L($"== {kv.Key}: malla - suelo  min={kv.Value.x:+0.000;-0.000} m  max={kv.Value.y:+0.000;-0.000} m");
+        }
     }
 
     [MenuItem("Tarea/Foto de Teto")]
@@ -407,9 +543,9 @@ public static class TetoSetup
         Object.DestroyImmediate(go);
     }
 
-    static void Shoot(Camera cam, string file)
+    static void Shoot(Camera cam, string file, int w = 900, int h = 1200)
     {
-        var rt = new RenderTexture(900, 1200, 24);
+        var rt = new RenderTexture(w, h, 24);
         cam.targetTexture = rt; cam.Render();
         RenderTexture.active = rt;
         var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
@@ -477,7 +613,7 @@ public static class TetoSetup
         var cc = pm.GetComponent<CharacterController>();
         float h = cc.height;                          // altura de Teto
         var teto = pm.transform.Find("Teto");
-        if (teto != null) { Undo.RecordObject(teto, "Ajustar Teto"); teto.localPosition = Vector3.zero; }
+        if (teto != null) { Undo.RecordObject(teto, "Ajustar Teto"); teto.localPosition = ModelOffset(cc); }
         var target = pm.transform.Find("CameraTarget");
         Undo.RecordObject(target, "Ajustar cámara");
         target.localPosition = new Vector3(0f, h * 0.85f, 0f);   // a la altura de la cabeza

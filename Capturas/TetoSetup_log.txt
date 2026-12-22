@@ -1,2 +1,5 @@
-Foto: Capturas/Teto_frente.png
-Foto: Capturas/Teto_espalda.png
+Midiendo pies 8 s...
+Raíz de Teto sobre el suelo: +0,015 m
+== Idle: malla - suelo  min=+0,014 m  max=+0,014 m
+== Walk: malla - suelo  min=+0,001 m  max=+0,046 m
+== Run: malla - suelo  min=-0,029 m  max=+0,180 m

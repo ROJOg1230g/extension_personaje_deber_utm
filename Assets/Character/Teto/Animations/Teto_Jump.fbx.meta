@@ -343,13 +343,13 @@ ModelImporter:
         length: 0
         modified: 0
     skeleton:
-    - name: Teto_Jump(Clone)
+    - name: Teto(Clone)
       parentName: 
       position: {x: 0, y: 0, z: 0}
       rotation: {x: 0, y: 0, z: 0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: Body_144_correction
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
@@ -359,12 +359,12 @@ ModelImporter:
       rotation: {x: 0, y: -0, z: -0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: Camera
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -7.3588915, y: 4.958309, z: 6.925791}
       rotation: {x: 0.09062847, y: 0.89379627, z: -0.20997298, w: 0.3857799}
       scale: {x: 100, y: 100.00001, z: 99.99999}
     - name: Face_145_correction
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
@@ -374,222 +374,222 @@ ModelImporter:
       rotation: {x: 0, y: -0, z: -0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: Light
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -4.0762453, y: 5.903862, z: -1.005454}
       rotation: {x: 0.52327543, y: -0.34203392, z: 0.72694236, w: 0.28416622}
       scale: {x: 100.00001, y: 100, z: 100}
     - name: Object_151
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_152
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_153
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_154
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_155
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_156
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_157
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_158
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_159
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_160
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_161
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_162
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_163
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_164
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_165
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_166
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_167
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_168
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_169
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_170
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_171
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_172
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_173
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_174
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_175
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_176
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_177
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_178
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_179
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_180
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_181
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_182
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_183
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_184
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_185
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_186
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_189
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_190
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_191
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_192
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_193
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Object_194
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 100, y: 100, z: 100}
     - name: Sketchfab_model
-      parentName: Teto_Jump(Clone)
+      parentName: Teto(Clone)
       position: {x: -0, y: 0, z: 0}
       rotation: {x: 1, y: 0, z: -0, w: 0.0000000754979}
       scale: {x: 100, y: 100.000015, z: 100.000015}
@@ -604,30 +604,30 @@ ModelImporter:
       rotation: {x: 0.7071069, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1.0000001, z: 1.0000001}
     - name: mixamorig:Hips
-      parentName: Teto_Jump(Clone)
-      position: {x: -0.00034551037, y: 0.78791374, z: -0.0016071011}
-      rotation: {x: 0.000000022351736, y: -2.3071828e-16, z: -0.0000000016298147, w: 1}
+      parentName: Teto(Clone)
+      position: {x: -0, y: 0.76752204, z: 0.017591279}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftUpLeg
       parentName: mixamorig:Hips
       position: {x: -0.057179812, y: -0.03146042, z: 0.0012361883}
-      rotation: {x: 0.00020079415, y: -0.01930091, z: 0.9997596, w: 0.010401418}
-      scale: {x: 1.0000039, y: 1.0000038, z: 1}
+      rotation: {x: 0.0002008053, y: -0.019300915, z: 0.9997596, w: 0.010401425}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftLeg
       parentName: mixamorig:LeftUpLeg
       position: {x: 5.355032e-12, y: 0.3474971, z: -3.1993258e-10}
-      rotation: {x: 0.024111921, y: 0.0004691338, z: 0.019447153, w: 0.99952}
-      scale: {x: 0.9999998, y: 1.0000002, z: 0.9999999}
+      rotation: {x: 0.02411193, y: 0.00046913378, z: 0.01944716, w: 0.99952}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftFoot
       parentName: mixamorig:LeftLeg
       position: {x: 4.945329e-10, y: 0.32741958, z: -3.8011785e-11}
-      rotation: {x: 0.42758968, y: 0.010730314, z: -0.0050759846, w: 0.9038951}
-      scale: {x: 1.0000039, y: 1.0000042, z: 1.0000005}
+      rotation: {x: 0.42758963, y: 0.010730319, z: -0.0050760023, w: 0.903895}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftToeBase
       parentName: mixamorig:LeftFoot
       position: {x: -8.72709e-11, y: 0.09553418, z: 0.000000001966078}
-      rotation: {x: 0.32898384, y: -0.0018597781, z: 0.0006479004, w: 0.94433355}
-      scale: {x: 1.0000002, y: 1.0000021, z: 0.9999983}
+      rotation: {x: 0.32898378, y: -0.0018597658, z: 0.0006478999, w: 0.9443335}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftToe_End
       parentName: mixamorig:LeftToeBase
       position: {x: -1.864274e-11, y: 0.036502965, z: 2.4017982e-12}
@@ -636,23 +636,23 @@ ModelImporter:
     - name: mixamorig:RightUpLeg
       parentName: mixamorig:Hips
       position: {x: 0.057179812, y: -0.03146042, z: 0.0012900352}
-      rotation: {x: -0.00019634629, y: -0.01887006, z: 0.99976784, w: -0.010401856}
-      scale: {x: 1.0000033, y: 1.0000033, z: 0.9999999}
+      rotation: {x: -0.00019632917, y: -0.018870058, z: 0.99976784, w: -0.010401853}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightLeg
       parentName: mixamorig:RightUpLeg
       position: {x: 8.243257e-11, y: 0.34748566, z: 1.3195815e-10}
-      rotation: {x: 0.023302887, y: -0.00045337985, z: -0.019447241, w: 0.9995392}
-      scale: {x: 0.99999946, y: 0.99999946, z: 1}
+      rotation: {x: 0.023302877, y: -0.00045338573, z: -0.019447243, w: 0.9995392}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightFoot
       parentName: mixamorig:RightLeg
       position: {x: -4.7567363e-11, y: 0.32741728, z: -2.8520894e-10}
-      rotation: {x: 0.42722207, y: -0.010768406, z: 0.005088671, w: 0.9040683}
-      scale: {x: 1, y: 1.0000004, z: 1.0000001}
+      rotation: {x: 0.42722204, y: -0.0107683875, z: 0.0050886553, w: 0.9040683}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightToeBase
       parentName: mixamorig:RightFoot
       position: {x: -3.4422305e-11, y: 0.095348306, z: -0.0000000017754793}
-      rotation: {x: 0.3297397, y: 0.0019795238, z: -0.00069143064, w: 0.9440696}
-      scale: {x: 1.0000056, y: 0.99999994, z: 1.0000049}
+      rotation: {x: 0.32973972, y: 0.0019795292, z: -0.0006913996, w: 0.94406956}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightToe_End
       parentName: mixamorig:RightToeBase
       position: {x: 3.9334428e-11, y: 0.036668487, z: 4.3796165e-12}
@@ -661,53 +661,53 @@ ModelImporter:
     - name: mixamorig:Spine
       parentName: mixamorig:Hips
       position: {x: -0, y: 0.056633223, z: -0.005412332}
-      rotation: {x: -0.04762138, y: -1.2196448e-10, z: 0.0000000025582316, w: 0.9988655}
-      scale: {x: 0.99999994, y: 1, z: 1}
+      rotation: {x: -0.04762137, y: 0, z: -0, w: 0.9988655}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:Spine1
       parentName: mixamorig:Spine
       position: {x: -0, y: 0.066373125, z: 1.2043339e-10}
-      rotation: {x: 0.000000029802319, y: -0.0000000037388506, z: -3.5713637e-11, w: 1}
-      scale: {x: 1.0000001, y: 1, z: 1}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:Spine2
       parentName: mixamorig:Spine1
       position: {x: -0, y: 0.07585506, z: 2.401799e-10}
-      rotation: {x: -0, y: 0.000000003949278, z: -0.0000000021661455, w: 1}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
       scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightShoulder
       parentName: mixamorig:Spine2
       position: {x: 0.025404066, y: 0.073700376, z: -0.0010860238}
-      rotation: {x: -0.5642736, y: -0.4176977, z: 0.5847178, w: -0.4064837}
-      scale: {x: 1.0000001, y: 1.0000004, z: 1.0000011}
+      rotation: {x: -0.56427354, y: -0.41769782, z: 0.58471775, w: -0.40648383}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightArm
       parentName: mixamorig:RightShoulder
       position: {x: 9.8063904e-11, y: 0.055810172, z: 9.332102e-10}
-      rotation: {x: -0.13609324, y: -0.0034509152, z: 0.014272869, w: 0.99058723}
-      scale: {x: 1.0000027, y: 1.0000036, z: 1.0000033}
+      rotation: {x: -0.13609293, y: -0.0034509152, z: 0.014272929, w: 0.99058723}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightForeArm
       parentName: mixamorig:RightArm
       position: {x: -3.8924122e-10, y: 0.15919392, z: -0.000000003325327}
-      rotation: {x: 0.013806893, y: -0.00012890925, z: -0.0056559294, w: 0.9998888}
-      scale: {x: 1.0000011, y: 0.99999994, z: 1.0000001}
+      rotation: {x: 0.013806932, y: -0.00012883823, z: -0.005655922, w: 0.9998887}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightHand
       parentName: mixamorig:RightForeArm
       position: {x: -5.567709e-10, y: 0.18038997, z: -0.000000004960134}
-      rotation: {x: -0.08507777, y: 0.0020612609, z: -0.019525837, w: 0.9961809}
-      scale: {x: 1.0000001, y: 1.0000012, z: 1.0000002}
+      rotation: {x: -0.08507655, y: 0.002061283, z: -0.019525992, w: 0.996181}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightHandIndex1
       parentName: mixamorig:RightHand
       position: {x: 1.1221308e-11, y: 0.037880298, z: 3.209449e-10}
-      rotation: {x: 0.053950317, y: -0.0020615153, z: -0.03812634, w: 0.9978134}
-      scale: {x: 1.0000005, y: 1.0000008, z: 1.0000002}
+      rotation: {x: 0.05395028, y: -0.002061428, z: -0.038126323, w: 0.9978134}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightHandIndex2
       parentName: mixamorig:RightHandIndex1
       position: {x: 2.3259053e-11, y: 0.0069343573, z: 3.3719416e-10}
-      rotation: {x: 0.02580666, y: 0.00000019487915, z: -0.13337858, w: 0.99072915}
-      scale: {x: 1.0000002, y: 1.0000001, z: 1.0000001}
+      rotation: {x: 0.02581372, y: 0.0000019711435, z: -0.13338193, w: 0.9907285}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightHandIndex3
       parentName: mixamorig:RightHandIndex2
       position: {x: -0.003591803, y: 0.010259646, z: -0.0006949284}
-      rotation: {x: 0.03983008, y: 0.019096738, z: 0.07606697, w: 0.99612385}
-      scale: {x: 1.0000002, y: 1.0000005, z: 1.0000004}
+      rotation: {x: 0.039832335, y: 0.019097703, z: 0.076068185, w: 0.9961236}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:RightHandIndex4
       parentName: mixamorig:RightHandIndex3
       position: {x: -0.001188581, y: 0.0101915905, z: -0.001936285}
@@ -716,38 +716,38 @@ ModelImporter:
     - name: mixamorig:LeftShoulder
       parentName: mixamorig:Spine2
       position: {x: -0.025404066, y: 0.073705316, z: -0.0011376666}
-      rotation: {x: 0.56366915, y: -0.41812506, z: 0.58522683, w: 0.40615037}
-      scale: {x: 1.0000006, y: 1.0000018, z: 1.0000008}
+      rotation: {x: 0.56366944, y: -0.41812477, z: 0.585227, w: 0.40614995}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftArm
       parentName: mixamorig:LeftShoulder
       position: {x: -9.996142e-11, y: 0.055810172, z: 9.330102e-10}
-      rotation: {x: -0.13606137, y: 0.0034682741, z: -0.014545944, w: 0.99058753}
-      scale: {x: 1.000003, y: 1.0000026, z: 1.0000018}
+      rotation: {x: -0.13606228, y: 0.0034683645, z: -0.014545978, w: 0.9905874}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftForeArm
       parentName: mixamorig:LeftArm
       position: {x: -3.1222966e-10, y: 0.15919353, z: 0.0000000025151774}
-      rotation: {x: 0.014432183, y: 0.00006395182, z: 0.0022724604, w: 0.9998933}
-      scale: {x: 1.0000012, y: 1.0000014, z: 1.000001}
+      rotation: {x: 0.0144329, y: 0.00006393483, z: 0.0022726455, w: 0.9998933}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftHand
       parentName: mixamorig:LeftForeArm
       position: {x: 4.0342726e-10, y: 0.18036826, z: -0.0000000031201823}
-      rotation: {x: -0.08783214, y: -0.006585972, z: 0.053582963, w: 0.99467134}
-      scale: {x: 1.0000011, y: 1.0000023, z: 1.0000011}
+      rotation: {x: -0.08783173, y: -0.0065858997, z: 0.053582925, w: 0.9946714}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftHandIndex1
       parentName: mixamorig:LeftHand
       position: {x: -1.5437175e-10, y: 0.033255566, z: -7.9187995e-10}
-      rotation: {x: -0.037870247, y: -0.0008725383, z: 0.023018014, w: 0.99901724}
-      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000001}
+      rotation: {x: -0.037870094, y: -0.0008725509, z: 0.023017995, w: 0.9990172}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftHandIndex2
       parentName: mixamorig:LeftHandIndex1
       position: {x: 5.4092564e-11, y: 0.009352302, z: -5.3599764e-10}
-      rotation: {x: -0.14709994, y: 0.00000044051546, z: 0.24315901, w: 0.95876765}
-      scale: {x: 1.0000004, y: 0.9999996, z: 0.99999994}
+      rotation: {x: -0.14709514, y: -0.00000047922356, z: 0.24315827, w: 0.9587686}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftHandIndex3
       parentName: mixamorig:LeftHandIndex2
       position: {x: 0.0058366614, y: 0.009329928, z: 0.0035308495}
-      rotation: {x: 0.06519444, y: -0.004849805, z: -0.094953045, w: 0.9933328}
-      scale: {x: 1.0000001, y: 1.0000001, z: 1}
+      rotation: {x: 0.06519448, y: -0.0048508337, z: -0.094950855, w: 0.993333}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:LeftHandIndex4
       parentName: mixamorig:LeftHandIndex3
       position: {x: 0.0032328188, y: 0.010643815, z: 0.0016760142}
@@ -756,13 +756,13 @@ ModelImporter:
     - name: mixamorig:Neck
       parentName: mixamorig:Spine2
       position: {x: -0, y: 0.08533685, z: -0.000000005168318}
-      rotation: {x: 0.047621366, y: 0.0000000016221469, z: 0.000000005088881, w: 0.9988655}
-      scale: {x: 1, y: 1.0000015, z: 1.0000015}
+      rotation: {x: 0.04762135, y: 0, z: -0, w: 0.9988655}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:Head
       parentName: mixamorig:Neck
       position: {x: -0, y: 0.06545051, z: 0.00025376258}
-      rotation: {x: -0.000000014901159, y: 0.0000000018626454, z: -0.00000000331056, w: 1}
-      scale: {x: 1, y: 0.9999986, z: 0.9999986}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
     - name: mixamorig:HeadTop_End
       parentName: mixamorig:Head
       position: {x: -0, y: 0.13776542, z: 0.00053413986}
@@ -780,11 +780,11 @@ ModelImporter:
     hasTranslationDoF: 0
     hasExtraRoot: 0
     skeletonHasParents: 1
-  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 933440cfeffe93a4785cb95875f7626f, type: 3}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 3
   humanoidOversampling: 1
-  avatarSetup: 1
+  avatarSetup: 2
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
