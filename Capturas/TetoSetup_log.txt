@@ -1,3 +1,2 @@
-Ventanas de captura preparadas
- Captura guardada: Capturas/Zona_072930.png (1360x920)
- Captura guardada: Capturas/Zona_072957.png (1360x920)
+FBX de Teto reimportado sin cámara ni luz
+Cámara ajustada: CameraTarget y=1,14 m

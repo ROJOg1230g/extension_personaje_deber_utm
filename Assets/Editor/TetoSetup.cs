@@ -117,6 +117,8 @@ public static class TetoSetup
         mi.animationType = ModelImporterAnimationType.Human;
         mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
         mi.importAnimation = false;
+        mi.importCameras = false;   // el FBX trae una cámara que tapaba la cámara del juego
+        mi.importLights = false;    // y una luz extra
         mi.SaveAndReimport();
         var avatar = GetAvatar();
         L($" Avatar de Teto: {(avatar != null ? avatar.name : "null")} valid={avatar != null && avatar.isValid} human={avatar != null && avatar.isHuman}");
@@ -359,7 +361,7 @@ public static class TetoSetup
             b = rends[0].bounds; foreach (var r in rends) b.Encapsulate(r.bounds);
             h = b.size.y;
         }
-        teto.position += Vector3.up * (player.transform.position.y - b.min.y);
+        teto.localPosition = Vector3.zero;   // los pies del rig de Mixamo están en la raíz del modelo
         var cc = player.GetComponent<CharacterController>();
         cc.height = h;
         cc.center = new Vector3(0f, h * 0.5f, 0f);
@@ -460,6 +462,60 @@ public static class TetoSetup
     public static void CloseCaptureWindows()
     {
         if (capInspector != null) { capInspector.Close(); capInspector = null; }
+    }
+
+    // Ajusta la cámara orbital (Cinemachine) a la altura de Teto (~1.34 m).
+    // El proyecto de clase estaba configurado para un personaje de ~2 m.
+    [MenuItem("Tarea/Ajustar cámara a Teto")]
+    public static void FitCamera()
+    {
+        // Quita la cámara y la luz que venían dentro del FBX de Teto.
+        var mi = (ModelImporter)AssetImporter.GetAtPath(ModelPath);
+        if (mi.importCameras || mi.importLights)
+        {
+            mi.importCameras = false; mi.importLights = false;
+            mi.SaveAndReimport();
+            L("FBX de Teto reimportado sin cámara ni luz");
+        }
+        var pm = Object.FindFirstObjectByType<PlayerMovement>();
+        var cc = pm.GetComponent<CharacterController>();
+        float h = cc.height;                          // altura de Teto
+        var teto = pm.transform.Find("Teto");
+        if (teto != null) { Undo.RecordObject(teto, "Ajustar Teto"); teto.localPosition = Vector3.zero; }
+        var target = pm.transform.Find("CameraTarget");
+        Undo.RecordObject(target, "Ajustar cámara");
+        target.localPosition = new Vector3(0f, h * 0.85f, 0f);   // a la altura de la cabeza
+
+        var orbital = Object.FindFirstObjectByType<Unity.Cinemachine.CinemachineOrbitalFollow>();
+        var so = new SerializedObject(orbital);
+        void Orbit(string name, float radius, float height)
+        {
+            var o = so.FindProperty("Orbits").FindPropertyRelative(name);
+            o.FindPropertyRelative("Radius").floatValue = radius;
+            o.FindPropertyRelative("Height").floatValue = height;
+        }
+        Orbit("Top", 1.5f, 1.8f);       // vista desde arriba
+        Orbit("Center", 3.0f, 0.35f);   // vista normal, un poco por encima de la cabeza
+        Orbit("Bottom", 2.0f, -0.6f);   // vista desde abajo
+        so.FindProperty("Radius").floatValue = 3.2f;   // radio de la órbita esférica (Orbit Style: Sphere)
+        so.ApplyModifiedProperties();
+
+        EditorSceneManager.MarkSceneDirty(pm.gameObject.scene);
+        EditorSceneManager.SaveScene(pm.gameObject.scene);
+        L($"Cámara ajustada: CameraTarget y={target.localPosition.y:0.00} m");
+    }
+
+    [MenuItem("Tarea/Diagnóstico de cámara")]
+    public static void Diagnose()
+    {
+        var pm = Object.FindFirstObjectByType<PlayerMovement>();
+        var anim = pm.GetComponentInChildren<Animator>();
+        var t = pm.transform.Find("CameraTarget");
+        float foot = anim.GetBoneTransform(HumanBodyBones.LeftFoot).position.y;
+        float head = anim.GetBoneTransform(HumanBodyBones.Head).position.y;
+        var cam = Camera.main.transform;
+        L($"Player y={pm.transform.position.y:0.00} pie={foot:0.00} cabeza={head:0.00} CameraTarget={t.position.y:0.00} " +
+          $"teto local={anim.transform.localPosition} cam={cam.position} dist={Vector3.Distance(cam.position, t.position):0.00}");
     }
 
     // ---------------- Capturas para el informe ----------------
