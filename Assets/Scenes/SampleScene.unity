@@ -530,6 +530,7 @@ MonoBehaviour:
   lookAction: {fileID: -3795896710328659523, guid: 8f5405fc5150488409a78e95635831b8, type: 3}
   jumpAction: {fileID: 5926027462911376617, guid: 8f5405fc5150488409a78e95635831b8, type: 3}
   sprintAction: {fileID: 2342556973876933390, guid: 8f5405fc5150488409a78e95635831b8, type: 3}
+  logInput: 0
 --- !u!143 &284487881
 CharacterController:
   m_ObjectHideFlags: 0

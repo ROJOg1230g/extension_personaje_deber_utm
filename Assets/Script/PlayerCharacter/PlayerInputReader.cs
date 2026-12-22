@@ -8,6 +8,9 @@ public class PlayerInputReader : MonoBehaviour
     [Header("Nuevas acciones")]
     [SerializeField] private InputActionReference jumpAction;   // Space / Button South
     [SerializeField] private InputActionReference sprintAction; // Left Shift / Left Stick Press
+    [Header("Depuración")]
+    [Tooltip("Escribe en la consola cada evento de entrada. Apagado por defecto: Look se dispara en cada movimiento del mouse.")]
+    [SerializeField] private bool logInput = false;
 
     public Vector2 Move{get; private set;}
     public Vector2 Look{get; private set;}
@@ -68,13 +71,13 @@ public class PlayerInputReader : MonoBehaviour
     private void OnMove(InputAction.CallbackContext ctx)
     {
         Move = ctx.ReadValue<Vector2>();
-        Debug.Log($"Move: {ctx.phase} - {Move}");
+        if (logInput) Debug.Log($"Move: {ctx.phase} - {Move}");
 
     }
     private void OnLook(InputAction.CallbackContext ctx)
     {
         Look = ctx.ReadValue<Vector2>();
-        Debug.Log($"Look: {ctx.phase} - {Look}");
+        if (logInput) Debug.Log($"Look: {ctx.phase} - {Look}");
     }
 
     // Un botón solo dispara "performed" al presionarse, no mientras se mantiene:
@@ -82,14 +85,14 @@ public class PlayerInputReader : MonoBehaviour
     private void OnJump(InputAction.CallbackContext ctx)
     {
         jumpRequested = true;
-        Debug.Log("Jump: pressed");
+        if (logInput) Debug.Log("Jump: pressed");
     }
 
     // performed = tecla presionada, canceled = tecla soltada.
     private void OnSprint(InputAction.CallbackContext ctx)
     {
         SprintHeld = ctx.ReadValueAsButton();
-        Debug.Log($"Sprint: {ctx.phase} - {SprintHeld}");
+        if (logInput) Debug.Log($"Sprint: {ctx.phase} - {SprintHeld}");
     }
 
     // Devuelve true una sola vez por pulsación y limpia la petición.

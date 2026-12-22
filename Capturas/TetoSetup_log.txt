@@ -1,5 +1,132 @@
-Midiendo pies 8 s...
-Raíz de Teto sobre el suelo: +0,015 m
-== Idle: malla - suelo  min=+0,014 m  max=+0,014 m
-== Walk: malla - suelo  min=+0,001 m  max=+0,046 m
-== Run: malla - suelo  min=-0,029 m  max=+0,180 m
+Idle t=0,000  malla min y=-0,001  pieL=0,064 pieR=0,062 cadera=0,750
+Foto: Capturas/Anim_Idle_000_frente.png
+Foto: Capturas/Anim_Idle_000_lado.png
+Idle t=0,063  malla min y=-0,001  pieL=0,064 pieR=0,062 cadera=0,750
+Idle t=0,125  malla min y=-0,001  pieL=0,064 pieR=0,061 cadera=0,750
+Foto: Capturas/Anim_Idle_125_frente.png
+Foto: Capturas/Anim_Idle_125_lado.png
+Idle t=0,188  malla min y=-0,001  pieL=0,065 pieR=0,061 cadera=0,750
+Idle t=0,250  malla min y=-0,001  pieL=0,065 pieR=0,061 cadera=0,750
+Foto: Capturas/Anim_Idle_250_frente.png
+Foto: Capturas/Anim_Idle_250_lado.png
+Idle t=0,313  malla min y=-0,001  pieL=0,065 pieR=0,061 cadera=0,750
+Idle t=0,375  malla min y=-0,001  pieL=0,065 pieR=0,061 cadera=0,750
+Foto: Capturas/Anim_Idle_375_frente.png
+Foto: Capturas/Anim_Idle_375_lado.png
+Idle t=0,438  malla min y=-0,001  pieL=0,065 pieR=0,062 cadera=0,750
+Idle t=0,500  malla min y=+0,000  pieL=0,064 pieR=0,062 cadera=0,750
+Foto: Capturas/Anim_Idle_500_frente.png
+Foto: Capturas/Anim_Idle_500_lado.png
+Idle t=0,563  malla min y=-0,001  pieL=0,064 pieR=0,062 cadera=0,750
+Idle t=0,625  malla min y=-0,001  pieL=0,065 pieR=0,061 cadera=0,750
+Foto: Capturas/Anim_Idle_625_frente.png
+Foto: Capturas/Anim_Idle_625_lado.png
+Idle t=0,688  malla min y=-0,001  pieL=0,066 pieR=0,061 cadera=0,750
+Idle t=0,750  malla min y=-0,001  pieL=0,066 pieR=0,061 cadera=0,750
+Foto: Capturas/Anim_Idle_750_frente.png
+Foto: Capturas/Anim_Idle_750_lado.png
+Idle t=0,813  malla min y=-0,001  pieL=0,066 pieR=0,061 cadera=0,750
+Idle t=0,875  malla min y=-0,001  pieL=0,065 pieR=0,061 cadera=0,750
+Foto: Capturas/Anim_Idle_875_frente.png
+Foto: Capturas/Anim_Idle_875_lado.png
+Idle t=0,938  malla min y=-0,001  pieL=0,065 pieR=0,061 cadera=0,750
+== Idle: punto más bajo de la malla = -0,001 m (negativo = atraviesa el suelo), zancada máx = 0,093 m
+Walk t=0,000  malla min y=-0,001  pieL=0,165 pieR=0,062 cadera=0,756
+Foto: Capturas/Anim_Walk_000_frente.png
+Foto: Capturas/Anim_Walk_000_lado.png
+Walk t=0,063  malla min y=-0,001  pieL=0,115 pieR=0,063 cadera=0,756
+Walk t=0,125  malla min y=+0,001  pieL=0,090 pieR=0,066 cadera=0,750
+Foto: Capturas/Anim_Walk_125_frente.png
+Foto: Capturas/Anim_Walk_125_lado.png
+Walk t=0,188  malla min y=+0,004  pieL=0,097 pieR=0,073 cadera=0,739
+Walk t=0,250  malla min y=+0,008  pieL=0,095 pieR=0,090 cadera=0,728
+Foto: Capturas/Anim_Walk_250_frente.png
+Foto: Capturas/Anim_Walk_250_lado.png
+Walk t=0,313  malla min y=+0,000  pieL=0,066 pieR=0,117 cadera=0,724
+Walk t=0,375  malla min y=-0,008  pieL=0,055 pieR=0,169 cadera=0,729
+Foto: Capturas/Anim_Walk_375_frente.png
+Foto: Capturas/Anim_Walk_375_lado.png
+Walk t=0,438  malla min y=+0,000  pieL=0,062 pieR=0,188 cadera=0,747
+Walk t=0,500  malla min y=+0,012  pieL=0,076 pieR=0,163 cadera=0,767
+Foto: Capturas/Anim_Walk_500_frente.png
+Foto: Capturas/Anim_Walk_500_lado.png
+Walk t=0,563  malla min y=+0,025  pieL=0,089 pieR=0,132 cadera=0,781
+Walk t=0,625  malla min y=+0,031  pieL=0,098 pieR=0,130 cadera=0,779
+Foto: Capturas/Anim_Walk_625_frente.png
+Foto: Capturas/Anim_Walk_625_lado.png
+Walk t=0,688  malla min y=+0,029  pieL=0,102 pieR=0,135 cadera=0,762
+Walk t=0,750  malla min y=+0,017  pieL=0,107 pieR=0,102 cadera=0,741
+Foto: Capturas/Anim_Walk_750_frente.png
+Foto: Capturas/Anim_Walk_750_lado.png
+Walk t=0,813  malla min y=-0,002  pieL=0,117 pieR=0,062 cadera=0,720
+Walk t=0,875  malla min y=-0,013  pieL=0,168 pieR=0,050 cadera=0,720
+Foto: Capturas/Anim_Walk_875_frente.png
+Foto: Capturas/Anim_Walk_875_lado.png
+Walk t=0,938  malla min y=-0,006  pieL=0,193 pieR=0,057 cadera=0,739
+== Walk: punto más bajo de la malla = -0,013 m (negativo = atraviesa el suelo), zancada máx = 0,566 m
+Run t=0,000  malla min y=+0,001  pieL=0,387 pieR=0,073 cadera=0,716
+Foto: Capturas/Anim_Run_000_frente.png
+Foto: Capturas/Anim_Run_000_lado.png
+Run t=0,063  malla min y=+0,000  pieL=0,299 pieR=0,086 cadera=0,701
+Run t=0,125  malla min y=+0,007  pieL=0,219 pieR=0,118 cadera=0,689
+Foto: Capturas/Anim_Run_125_frente.png
+Foto: Capturas/Anim_Run_125_lado.png
+Run t=0,188  malla min y=+0,074  pieL=0,157 pieR=0,191 cadera=0,696
+Run t=0,250  malla min y=+0,040  pieL=0,104 pieR=0,299 cadera=0,710
+Foto: Capturas/Anim_Run_250_frente.png
+Foto: Capturas/Anim_Run_250_lado.png
+Run t=0,313  malla min y=-0,008  pieL=0,058 pieR=0,378 cadera=0,708
+Run t=0,375  malla min y=-0,031  pieL=0,031 pieR=0,402 cadera=0,692
+Foto: Capturas/Anim_Run_375_frente.png
+Foto: Capturas/Anim_Run_375_lado.png
+Run t=0,438  malla min y=-0,022  pieL=0,042 pieR=0,398 cadera=0,695
+Run t=0,500  malla min y=+0,004  pieL=0,072 pieR=0,369 cadera=0,722
+Foto: Capturas/Anim_Run_500_frente.png
+Foto: Capturas/Anim_Run_500_lado.png
+Run t=0,563  malla min y=+0,018  pieL=0,104 pieR=0,307 cadera=0,734
+Run t=0,625  malla min y=+0,045  pieL=0,160 pieR=0,260 cadera=0,745
+Foto: Capturas/Anim_Run_625_frente.png
+Foto: Capturas/Anim_Run_625_lado.png
+Run t=0,688  malla min y=+0,162  pieL=0,275 pieR=0,232 cadera=0,781
+Run t=0,750  malla min y=+0,115  pieL=0,397 pieR=0,179 cadera=0,792
+Foto: Capturas/Anim_Run_750_frente.png
+Foto: Capturas/Anim_Run_750_lado.png
+Run t=0,813  malla min y=+0,025  pieL=0,442 pieR=0,091 cadera=0,751
+Run t=0,875  malla min y=-0,028  pieL=0,432 pieR=0,035 cadera=0,692
+Foto: Capturas/Anim_Run_875_frente.png
+Foto: Capturas/Anim_Run_875_lado.png
+Run t=0,938  malla min y=-0,042  pieL=0,408 pieR=0,023 cadera=0,673
+== Run: punto más bajo de la malla = -0,042 m (negativo = atraviesa el suelo), zancada máx = 0,778 m
+Jump t=0,000  malla min y=+0,019  pieL=0,091 pieR=0,090 cadera=0,642
+Foto: Capturas/Anim_Jump_000_frente.png
+Foto: Capturas/Anim_Jump_000_lado.png
+Jump t=0,063  malla min y=-0,073  pieL=0,009 pieR=0,011 cadera=0,650
+Jump t=0,125  malla min y=-0,132  pieL=-0,020 pieR=-0,029 cadera=0,651
+Foto: Capturas/Anim_Jump_125_frente.png
+Foto: Capturas/Anim_Jump_125_lado.png
+Jump t=0,188  malla min y=-0,151  pieL=-0,021 pieR=-0,031 cadera=0,649
+Jump t=0,250  malla min y=-0,145  pieL=-0,003 pieR=-0,021 cadera=0,649
+Foto: Capturas/Anim_Jump_250_frente.png
+Foto: Capturas/Anim_Jump_250_lado.png
+Jump t=0,313  malla min y=-0,088  pieL=0,052 pieR=0,035 cadera=0,643
+Jump t=0,375  malla min y=+0,011  pieL=0,121 pieR=0,132 cadera=0,632
+Foto: Capturas/Anim_Jump_375_frente.png
+Foto: Capturas/Anim_Jump_375_lado.png
+Jump t=0,438  malla min y=+0,100  pieL=0,203 pieR=0,239 cadera=0,615
+Jump t=0,500  malla min y=+0,183  pieL=0,283 pieR=0,320 cadera=0,598
+Foto: Capturas/Anim_Jump_500_frente.png
+Foto: Capturas/Anim_Jump_500_lado.png
+Jump t=0,563  malla min y=+0,219  pieL=0,318 pieR=0,341 cadera=0,593
+Jump t=0,625  malla min y=+0,189  pieL=0,293 pieR=0,302 cadera=0,602
+Foto: Capturas/Anim_Jump_625_frente.png
+Foto: Capturas/Anim_Jump_625_lado.png
+Jump t=0,688  malla min y=+0,125  pieL=0,230 pieR=0,228 cadera=0,618
+Jump t=0,750  malla min y=+0,062  pieL=0,159 pieR=0,152 cadera=0,634
+Foto: Capturas/Anim_Jump_750_frente.png
+Foto: Capturas/Anim_Jump_750_lado.png
+Jump t=0,813  malla min y=+0,015  pieL=0,098 pieR=0,090 cadera=0,645
+Jump t=0,875  malla min y=-0,022  pieL=0,051 pieR=0,047 cadera=0,651
+Foto: Capturas/Anim_Jump_875_frente.png
+Foto: Capturas/Anim_Jump_875_lado.png
+Jump t=0,938  malla min y=-0,044  pieL=0,027 pieR=0,030 cadera=0,652
+== Jump: punto más bajo de la malla = -0,151 m (negativo = atraviesa el suelo), zancada máx = 0,079 m

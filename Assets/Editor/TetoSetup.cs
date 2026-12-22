@@ -30,59 +30,6 @@ public static class TetoSetup
     const string InputPath = "Assets/InputCharacter.inputactions";
     const string ScenePath = "Assets/Scenes/SampleScene.unity";
 
-    struct MatInfo
-    {
-        public string tex; public Color col;
-        public MatInfo(string t, float r, float g, float b) { tex = t; col = new Color(r, g, b, 1f); }
-    }
-
-    // Material i del modelo original (glTF) -> textura y color base (espacio lineal).
-    static readonly MatInfo[] Mats =
-    {
-        new MatInfo(null, 0.00972f, 0.00972f, 0.01444f),
-        new MatInfo(null, 0.05127f, 0.05448f, 0.07227f),
-        new MatInfo(null, 0.03434f, 0.03071f, 0.04374f),
-        new MatInfo(null, 0.90466f, 0.12744f, 0.2705f),
-        new MatInfo(null, 0.7454f, 0.10224f, 0.22323f),
-        new MatInfo(null, 0.42869f, 0.03689f, 0.09084f),
-        new MatInfo("TwinDrill_0", 1.0f, 1.0f, 1.0f),
-        new MatInfo(null, 0.45641f, 0.04092f, 0.11954f),
-        new MatInfo(null, 0.03955f, 0.04374f, 0.05781f),
-        new MatInfo(null, 0.01681f, 0.0185f, 0.02624f),
-        new MatInfo("Skirt_Rose_1", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Skirt_Rose_1", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Skirt_Rose_1", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Skirt_Rose_1", 1.0f, 1.0f, 1.0f),
-        new MatInfo(null, 0.02217f, 0.02416f, 0.0356f),
-        new MatInfo("Coat_Color_2", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Coat_Color_2", 1.0f, 1.0f, 1.0f),
-        new MatInfo(null, 0.97345f, 0.7913f, 0.73791f),
-        new MatInfo("Coat_Color_2", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Coat_Color_2", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Coat_Color_2", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Coat_Color_2", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Coat_Color_2", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Arm_0401_3", 1.0f, 1.0f, 1.0f),
-        new MatInfo(null, 0.97345f, 0.7913f, 0.73791f),
-        new MatInfo(null, 0.02217f, 0.02122f, 0.0319f),
-        new MatInfo(null, 0.7454f, 0.10224f, 0.22323f),
-        new MatInfo(null, 0.00857f, 0.00857f, 0.0137f),
-        new MatInfo(null, 0.7454f, 0.10224f, 0.22323f),
-        new MatInfo(null, 0.52712f, 0.05951f, 0.13843f),
-        new MatInfo("SafetyShorts_4", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Face_5", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Iris_6", 1.0f, 1.0f, 1.0f),
-        new MatInfo(null, 0.997f, 0.951f, 0.914f),
-        new MatInfo(null, 0.91f, 0.851f, 0.836f),
-        new MatInfo("Jaw_7", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Face_5", 0.97345f, 0.94314f, 0.95084f),
-        new MatInfo("Hair_Color_8", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Hair_Color_8", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Hair_Color_8", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Hands_Rose_9", 1.0f, 1.0f, 1.0f),
-        new MatInfo("Headphones_10", 1.0f, 1.0f, 1.0f),
-    };
-
     // Clips: archivo, nombre del clip, loop
     static readonly (string file, string clip, bool loop)[] Anims =
     {
@@ -91,6 +38,11 @@ public static class TetoSetup
         ("Teto_FastRun.fbx", "Running", true),
         ("Teto_Jump.fbx", "Jump", false),
     };
+
+    // Fotogramas (a 30 fps) de Jump.fbx en los que Teto está en el aire.
+    const float JumpAirFirstFrame = 21f;   // 0,70 s: termina el impulso
+    const float JumpAirLastFrame = 42f;    // 1,40 s: los pies tocan el suelo
+    const float JumpCenterOfMassOffset = -0.85f;   // medido: pies a ras de suelo al despegar y al aterrizar
 
     static readonly System.Text.StringBuilder LogSb = new System.Text.StringBuilder();
     static void L(string msg)
@@ -153,21 +105,6 @@ public static class TetoSetup
     }
 
     // ---------------- 2. Materiales ----------------
-    static int GltfIndex(string fbxName)
-    {
-        if (fbxName == "material") return 0;
-        if (fbxName.StartsWith("material_") && int.TryParse(fbxName.Substring(9), out int n)) return n;
-        if (fbxName == "0401") return 23;
-        if (fbxName == "face") return 31;
-        if (fbxName == "eye") return 32;
-        return -1;
-    }
-
-    // Orden de materiales de cada malla en el modelo original (glTF):
-    // malla "Body" = materiales 0..30 y 37..41, malla "Face" = materiales 31..36.
-    static readonly int[] BodyOrder = { 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,37,38,39,40,41 };
-    static readonly int[] FaceOrder = { 31,32,33,34,35,36 };
-
     // Teto_Clean.fbx viene de Blender con materiales nombrados:
     //   "Tex_<Nombre>"  -> usa la textura <Nombre>_N.png de la carpeta Textures
     //   "Col_RRGGBB"    -> color sólido (sRGB)
@@ -243,6 +180,15 @@ public static class TetoSetup
             var clipsDef = ai.defaultClipAnimations;
             foreach (var c in clipsDef)
             {
+                if (a.clip == "Jump")
+                {
+                    // Jump.fbx (Mixamo, 30 fps, 2,6 s): 0-0,75 s se agacha en el suelo, 0,77-1,40 s
+                    // está en el aire y 1,40-2,2 s aterriza. Como la física despega al instante,
+                    // solo se usa la parte en el aire; la velocidad del estado la ajusta BuildAnimator.
+                    float f0 = c.firstFrame;
+                    c.firstFrame = f0 + JumpAirFirstFrame;
+                    c.lastFrame = f0 + JumpAirLastFrame;
+                }
                 c.name = a.clip;
                 c.loopTime = a.loop;
                 c.loopPose = a.loop;
@@ -250,11 +196,20 @@ public static class TetoSetup
                 c.keepOriginalOrientation = true;
                 c.lockRootPositionXZ = true;        // Bake Into Pose: XZ (anima en el sitio)
                 c.keepOriginalPositionXZ = true;
-                // En el salto la altura la pone la física (CharacterController),
-                // por eso la Y de la animación NO se hornea en la pose.
+                // Root Transform Position (Y)
+                // En el salto la altura la pone la física (CharacterController) y no hay root motion;
+                // si la Y no se hornea, Unity deja el centro de masa a la altura de la raíz (los pies)
+                // y Teto se hunde ~0,75 m en el suelo durante el salto (medido con el diagnóstico).
                 c.lockRootHeightY = a.loop;
-                c.keepOriginalPositionY = a.loop;   // Based Upon: Original (medido: hunde menos los pies que "Feet")
+                c.keepOriginalPositionY = a.loop;   // medido: hunde menos los pies que "Feet"
                 c.heightFromFeet = false;
+                if (!a.loop)
+                {
+                    // Salto: la física mueve el centro de masa (trayectoria del CharacterController) y la
+                    // animación solo mueve brazos y piernas alrededor de él. El desfase coloca el centro
+                    // de masa de modo que los pies queden a ras de suelo al despegar y al aterrizar.
+                    c.heightOffset = JumpCenterOfMassOffset;
+                }
             }
             ai.clipAnimations = clipsDef;
             ai.SaveAndReimport();
@@ -316,6 +271,13 @@ public static class TetoSetup
         idle.motion = clips["Idle"]; walk.motion = clips["Walking"];
         run.motion = clips["Running"]; jump.motion = clips["Jump"];
         sm.defaultState = idle;
+        // El clip de salto dura lo mismo que el salto físico: t = 2·sqrt(2h/|g|).
+        float h = 1.2f, g = -9.81f;
+        var pmv = Object.FindAnyObjectByType<PlayerMovement>();
+        if (pmv != null) { h = pmv.JumpHeight; g = pmv.Gravity; }
+        float airTime = 2f * Mathf.Sqrt(2f * h / Mathf.Abs(g));
+        jump.speed = clips["Jump"].length / airTime;
+        L($" Salto: {airTime:0.00} s en el aire, clip {clips["Jump"].length:0.00} s, velocidad del estado {jump.speed:0.00}");
         // Foot IK: los pies de Teto llegan a la posición exacta de la animación original
         foreach (var st in new[] { idle, walk, run }) st.iKOnFeet = true;
 
@@ -345,7 +307,7 @@ public static class TetoSetup
     {
         AssetDatabase.ImportAsset(InputPath, ImportAssetOptions.ForceUpdate);
         var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
-        var pm = Object.FindFirstObjectByType<PlayerMovement>();
+        var pm = Object.FindAnyObjectByType<PlayerMovement>();
         var player = pm.gameObject;
 
         // Desactiva el modelo de clase y coloca a Teto.
@@ -411,6 +373,7 @@ public static class TetoSetup
 
         if (player.GetComponent<JumpDebugHUD>() == null) player.AddComponent<JumpDebugHUD>();
 
+
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
         Selection.activeGameObject = player;
@@ -441,7 +404,7 @@ public static class TetoSetup
         var floor = GameObject.CreatePrimitive(PrimitiveType.Cube); floor.hideFlags = HideFlags.DontSave;
         floor.transform.position = new Vector3(500f, -0.01f, 500f); floor.transform.localScale = new Vector3(3f, 0.02f, 3f);
         var baked = new Mesh();
-        string[] states = { "Idle", "Walk", "Run" };
+        string[] states = { "Idle", "Walk", "Run", "Jump" };
         var times = Enumerable.Range(0, 16).Select(i => i / 16f).ToArray();
         foreach (var st in states)
         {
@@ -462,7 +425,7 @@ public static class TetoSetup
                 worst = Mathf.Min(worst, minY);
                 L($"{st} t={t:0.000}  malla min y={minY:+0.000;-0.000}  pieL={lf:0.000} pieR={rf:0.000} cadera={hip:0.000}");
                 string id = $"{st}_{Mathf.RoundToInt(t * 1000):000}";
-                if (Mathf.RoundToInt(t * 16) % 4 != 0) continue;   // fotos solo cada 1/4 de ciclo
+                if (Mathf.RoundToInt(t * 16) % 2 != 0) continue;   // fotos cada 1/8 de ciclo
                 cam.transform.position = new Vector3(500f, 0.7f, 500f + 5f); cam.transform.LookAt(new Vector3(500f, 0.7f, 500f));
                 Shoot(cam, $"Capturas/Anim_{id}_frente.png", 450, 600);
                 cam.transform.position = new Vector3(500f + 5f, 0.7f, 500f); cam.transform.LookAt(new Vector3(500f, 0.7f, 500f));
@@ -521,10 +484,11 @@ public static class TetoSetup
         }
     }
 
+
     [MenuItem("Tarea/Foto de Teto")]
     public static void PhotoTeto()
     {
-        var pm = Object.FindFirstObjectByType<PlayerMovement>();
+        var pm = Object.FindAnyObjectByType<PlayerMovement>();
         var teto = pm.transform.Find("Teto");
         var rends = teto.GetComponentsInChildren<Renderer>();
         Bounds b = rends[0].bounds; foreach (var r in rends) b.Encapsulate(r.bounds);
@@ -609,7 +573,7 @@ public static class TetoSetup
             mi.SaveAndReimport();
             L("FBX de Teto reimportado sin cámara ni luz");
         }
-        var pm = Object.FindFirstObjectByType<PlayerMovement>();
+        var pm = Object.FindAnyObjectByType<PlayerMovement>();
         var cc = pm.GetComponent<CharacterController>();
         float h = cc.height;                          // altura de Teto
         var teto = pm.transform.Find("Teto");
@@ -618,7 +582,7 @@ public static class TetoSetup
         Undo.RecordObject(target, "Ajustar cámara");
         target.localPosition = new Vector3(0f, h * 0.85f, 0f);   // a la altura de la cabeza
 
-        var orbital = Object.FindFirstObjectByType<Unity.Cinemachine.CinemachineOrbitalFollow>();
+        var orbital = Object.FindAnyObjectByType<Unity.Cinemachine.CinemachineOrbitalFollow>();
         var so = new SerializedObject(orbital);
         void Orbit(string name, float radius, float height)
         {
@@ -640,7 +604,7 @@ public static class TetoSetup
     [MenuItem("Tarea/Diagnóstico de cámara")]
     public static void Diagnose()
     {
-        var pm = Object.FindFirstObjectByType<PlayerMovement>();
+        var pm = Object.FindAnyObjectByType<PlayerMovement>();
         var anim = pm.GetComponentInChildren<Animator>();
         var t = pm.transform.Find("CameraTarget");
         float foot = anim.GetBoneTransform(HumanBodyBones.LeftFoot).position.y;

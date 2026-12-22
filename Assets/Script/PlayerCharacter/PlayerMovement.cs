@@ -35,21 +35,28 @@ public class PlayerMovement : MonoBehaviour
     private float verticalVelocity;
     private float currentSpeed;
     private bool isGrounded;
+    private bool wasGrounded = true;
 
     public bool IsGrounded => isGrounded;
     public float VerticalVelocity => verticalVelocity;
     public float CurrentSpeed => currentSpeed;
     public bool CheckGroundBeforeJump => checkGroundBeforeJump;
+    public float JumpHeight => jumpHeight;
+    public float Gravity => gravity;
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
         input = GetComponent<PlayerInputReader>();
         currentSpeed = walkSpeed;
+        // Respaldo por si no se asignaron las referencias en el Inspector.
+        if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
+        if (animator == null) animator = GetComponentInChildren<Animator>();
     }
 
     void Update()
     {
+        wasGrounded = isGrounded;
         isGrounded = controller.isGrounded;
 
         Vector3 direction = GetMoveDirection();
@@ -62,6 +69,7 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector3 GetMoveDirection()
     {
+        if (cameraTransform == null) return Vector3.zero;
         Vector3 forward = cameraTransform.forward;
         Vector3 right = cameraTransform.right;
 
@@ -93,7 +101,7 @@ public class PlayerMovement : MonoBehaviour
 
         verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         isGrounded = false;
-        animator.SetTrigger(JumpHash);
+        if (animator != null) animator.SetTrigger(JumpHash);
     }
 
     private void RotateCharacter(Vector3 direction)
@@ -129,6 +137,12 @@ public class PlayerMovement : MonoBehaviour
     // Envía los parámetros a la máquina de estados del Animator.
     private void UpdateAnimator()
     {
+        if (animator == null) return;
+        // Al aterrizar se borra un trigger Jump que haya quedado pendiente (saltos en el
+        // aire de la versión sin comprobación de suelo): si no, el Animator volvería a
+        // reproducir el salto justo después de tocar el suelo.
+        if (isGrounded && !wasGrounded) animator.ResetTrigger(JumpHash);
+
         bool isMoving = input.Move.sqrMagnitude >= 0.001f;
         animator.SetBool(IsWalkingHash, isMoving);
         animator.SetBool(IsRunningHash, isMoving && input.SprintHeld);

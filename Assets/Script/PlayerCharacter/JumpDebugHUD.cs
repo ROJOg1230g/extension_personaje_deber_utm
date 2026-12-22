@@ -1,10 +1,12 @@
 using System.IO;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // HUD de depuración para comparar las dos versiones del salto.
 // Muestra si el personaje está en el suelo, la altura actual, la altura máxima
 // alcanzada desde que dejó el suelo y el estado actual del Animator.
 // En el editor también guarda un registro en Capturas/PlayTest_log.txt.
+// F12 guarda una captura del juego (con el HUD) en Capturas/Juego_*.png; F11 la guarda 1 s después.
 [RequireComponent(typeof(PlayerMovement))]
 public class JumpDebugHUD : MonoBehaviour
 {
@@ -38,6 +40,21 @@ public class JumpDebugHUD : MonoBehaviour
     {
         Debug.Log("[HUD] " + msg);
         if (logPath != null) File.AppendAllText(logPath, $"{Time.time:0.00}s  {msg}\n");
+    }
+
+    void Update()
+    {
+        if (Keyboard.current == null) return;
+        if (Keyboard.current.f12Key.wasPressedThisFrame) Capture();
+        if (Keyboard.current.f11Key.wasPressedThisFrame) Invoke(nameof(Capture), 1f);   // captura en 1 s
+    }
+
+    void Capture()
+    {
+        Directory.CreateDirectory("Capturas");
+        string file = $"Capturas/Juego_{System.DateTime.Now:HHmmss_fff}.png";
+        ScreenCapture.CaptureScreenshot(file);
+        Log("Captura guardada: " + file);
     }
 
     void LateUpdate()
@@ -85,6 +102,9 @@ public class JumpDebugHUD : MonoBehaviour
     void OnGUI()
     {
         if (!showHUD) return;
+        // Escala el HUD con la resolución (referencia 1080 p) para que se lea igual en Full HD o en 4K.
+        float k = Mathf.Max(1f, Screen.height / 1080f);
+        GUI.matrix = Matrix4x4.Scale(new Vector3(k, k, 1f));
         var style = new GUIStyle(GUI.skin.box) { fontSize = 18, alignment = TextAnchor.UpperLeft };
         string version = movement.CheckGroundBeforeJump
             ? "CON comprobación de suelo (final)"
